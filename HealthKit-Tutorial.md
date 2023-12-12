@@ -14,34 +14,37 @@ Make sure you have [XCode](https://developer.apple.com/xcode/) installed on your
 ### Tutorial:
 To begin using HealthKit in your XCode project, you must do the following to configure your HealthKit store:
 1. Enable HealthKit in your project:
-* In XCode, select the top folder of your project from the targets list
-* Click on “Signing & Capabilities”
-* Type in “HealthKit” and click on the search results
-* Next, go to the “Info” tab
-* Click the “+” and choose “Privacy - Health Share Usage Description”
-* * * You can double click on the value column to enter your app’s purpose string. This lets the user know why you need access to this data.
-* Finally, enable the Background Delivery capabilities
-* * * You can also choose to access Clinical Health Records, but see reference #2 in the See Also Section for more information about this as you need additional configuration steps. 
+   * In XCode, select the top folder of your project from the targets list
+   * Click on “Signing & Capabilities”
+   * Type in “HealthKit” and click on the search results
+   * Next, go to the “Info” tab
+   * Click the “+” and choose “Privacy - Health Share Usage Description”
+      * You can double click on the value column to enter your app’s purpose string. This lets the user know why you need access to this data.
+   * Finally, enable the Background Delivery capabilities
+      * You can also choose to access Clinical Health Records, but see reference #2 in the See Also Section for more information about this as you need additional configuration steps. 
 
 2. Next, in the swift file that I wanted to access this HealthKit data (in my case MainViewController), I used this line to import the HealthKit at the top:
 
-`import HealthKit`
+      `import HealthKit`
 
 3. Then, within my class “MainViewController”, I added this near the top:
   
-`private let healthStore = HKHealthStore()`
+      `private let healthStore = HKHealthStore()`
 
 4. Within my UI, I added labels as well as a progress bar and then put these outlets at the top of my MainViewController
 
-    `@IBOutlet weak var stepsLabel: UILabel!
+> 
+    @IBOutlet weak var stepsLabel: UILabel!
     @IBOutlet weak var loginLabel: UILabel!
     @IBOutlet weak var stepsProgress: UIProgressView!
     @IBOutlet weak var percentLabel: UILabel!
-    @IBOutlet weak var updateStepsButton: UIButton!`
+    @IBOutlet weak var updateStepsButton: UIButton!
+> 
 
 5. In my function ViewDidLoad(), I added the following code (Note: we did not yet implement these two functions, so this will give errors):
 
-`override func viewDidLoad() {
+> 
+    override func viewDidLoad() {
         super.viewDidLoad()
         authorizeHealthKit() // This function provides the ability to authorize the HealthKit.
         gettingStepCount() { stepCount in // This function provides the step count of the users.
@@ -51,22 +54,26 @@ To begin using HealthKit in your XCode project, you must do the following to con
                         //these things do not update here...
                     }
         }
-    }
-`
+     }
+> 
 
 6. To implement the authorizeHealthKit() function I added this:
 
-`private func authorizeHealthKit() {
- let healthKitTypes: Set = [ HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.stepCount)! ] // We want to access the step count.
-healthStore.requestAuthorization(toShare: nil, read: healthKitTypes) { (success, error) in  // We will check the authorization.
+> 
+    private func authorizeHealthKit() {
+       let healthKitTypes: Set = [ HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.stepCount)! ] 
+          // We want to access the step count.
+       healthStore.requestAuthorization(toShare: nil, read: healthKitTypes) { (success, error) in  
+          // We will check the authorization.
                 if success {} // Authorization is successful.
-            }
-        }
-`
+       }
+    }
+> 
 
 7. Next, let’s implement gettingStepCount() to get just the current day’s step count:
 
-`private func gettingStepCount(completion: @escaping (Double) -> Void) {
+>
+    private func gettingStepCount(completion: @escaping (Double) -> Void) {
             var mSample = 0.0
             let type = HKQuantityType.quantityType(forIdentifier: .stepCount)!
        
@@ -104,18 +111,19 @@ healthStore.requestAuthorization(toShare: nil, read: healthKitTypes) { (success,
             })
             self.healthStore .execute(sampleQuery)
         }
-`
+>
 
 8. Finally, I implemented a “Update Steps” button in my UI with the outlet listed in #4. Let’s create an update when that button is clicked:
 
-`@IBAction func updateStepsButtonPressed(_ sender: Any) {
+>
+    @IBAction func updateStepsButtonPressed(_ sender: Any) {
         gettingStepCount() { stepCount in // This function provides to get the step count of the users.
                     DispatchQueue.main.async {
                         print("Step count is:", Int(stepCount)) // Get the step count.                  
                     }
         }
     }
-`
+>
 
 9. Make sure the outlets are connected to the UI, so the labels are correctly updated! This will give you step count, but if you look at the HealthKit documentation, you can use other data from the HealthKit store. 
 
@@ -126,9 +134,10 @@ If you want to access real-time data, including pedometer functionality, look in
 
 Here is our complete source code on [GitHub](https://github.com/carlscar1/StepTrackerApp.git).
 
-See Also:
+
+### See Also:
 Below are a list of tutorials that helped me in connecting with HealthKit:
-[Setting Up HealthKit – Apple Developer](https://developer.apple.com/documentation/healthkit/setting_up_healthkit)
-[Configuring HealthKit Access – Apple Developer](https://developer.apple.com/documentation/xcode/configuring-healthkit-access)
-[HealthKit Tutorial with Swift: Getting Started – Kodeco](https://www.kodeco.com/459-healthkit-tutorial-with-swift-getting-started)
-[Integrating Apple HealthKit-Swift – Medium](https://krishanmadushankadev.medium.com/integrating-apple-healthkit-swift-8863d9784f45)
+1. [Setting Up HealthKit – Apple Developer](https://developer.apple.com/documentation/healthkit/setting_up_healthkit)
+2. [Configuring HealthKit Access – Apple Developer](https://developer.apple.com/documentation/xcode/configuring-healthkit-access)
+3. [HealthKit Tutorial with Swift: Getting Started – Kodeco](https://www.kodeco.com/459-healthkit-tutorial-with-swift-getting-started)
+4. [Integrating Apple HealthKit-Swift – Medium](https://krishanmadushankadev.medium.com/integrating-apple-healthkit-swift-8863d9784f45)
