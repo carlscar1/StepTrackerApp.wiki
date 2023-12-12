@@ -24,17 +24,24 @@ To begin using HealthKit in your XCode project, you must do the following to con
 * * * You can also choose to access Clinical Health Records, but see reference #2 in the See Also Section for more information about this as you need additional configuration steps. 
 
 2. Next, in the swift file that I wanted to access this HealthKit data (in my case MainViewController), I used this line to import the HealthKit at the top:
+
 `import HealthKit`
-Then, within my class “MainViewController”, I added this near the top:
-   private let healthStore = HKHealthStore()
-Within my UI, I added labels as well as a progress bar and then put these outlets at the top of my MainViewController
-    @IBOutlet weak var stepsLabel: UILabel!
+
+3. Then, within my class “MainViewController”, I added this near the top:
+  
+`private let healthStore = HKHealthStore()`
+
+4. Within my UI, I added labels as well as a progress bar and then put these outlets at the top of my MainViewController
+
+    `@IBOutlet weak var stepsLabel: UILabel!
     @IBOutlet weak var loginLabel: UILabel!
     @IBOutlet weak var stepsProgress: UIProgressView!
     @IBOutlet weak var percentLabel: UILabel!
-    @IBOutlet weak var updateStepsButton: UIButton!
-In my function ViewDidLoad(), I added the following code (Note: we did not implement those two functions, so this will give errors):
-    override func viewDidLoad() {
+    @IBOutlet weak var updateStepsButton: UIButton!`
+
+5. In my function ViewDidLoad(), I added the following code (Note: we did not yet implement these two functions, so this will give errors):
+
+`override func viewDidLoad() {
         super.viewDidLoad()
         authorizeHealthKit() // This function provides the ability to authorize the HealthKit.
         gettingStepCount() { stepCount in // This function provides the step count of the users.
@@ -45,15 +52,21 @@ In my function ViewDidLoad(), I added the following code (Note: we did not imple
                     }
         }
     }
-To implement the authorizeHealthKit() function I added this:
-private func authorizeHealthKit() {
+`
+
+6. To implement the authorizeHealthKit() function I added this:
+
+`private func authorizeHealthKit() {
  let healthKitTypes: Set = [ HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.stepCount)! ] // We want to access the step count.
 healthStore.requestAuthorization(toShare: nil, read: healthKitTypes) { (success, error) in  // We will check the authorization.
                 if success {} // Authorization is successful.
             }
         }
-Next, let’s implement gettingStepCount() to get just the current day’s step count:
- private func gettingStepCount(completion: @escaping (Double) -> Void) {
+`
+
+7. Next, let’s implement gettingStepCount() to get just the current day’s step count:
+
+`private func gettingStepCount(completion: @escaping (Double) -> Void) {
             var mSample = 0.0
             let type = HKQuantityType.quantityType(forIdentifier: .stepCount)!
        
@@ -91,17 +104,22 @@ Next, let’s implement gettingStepCount() to get just the current day’s step 
             })
             self.healthStore .execute(sampleQuery)
         }
-Finally, I implemented a “Update Steps” button in my UI with the outlet listed in #4. Let’s create an update when that button is clicked:
-@IBAction func updateStepsButtonPressed(_ sender: Any) {
+`
+
+8. Finally, I implemented a “Update Steps” button in my UI with the outlet listed in #4. Let’s create an update when that button is clicked:
+
+`@IBAction func updateStepsButtonPressed(_ sender: Any) {
         gettingStepCount() { stepCount in // This function provides to get the step count of the users.
                     DispatchQueue.main.async {
                         print("Step count is:", Int(stepCount)) // Get the step count.                  
                     }
         }
     }
-Make sure the outlets are connected to the UI, so the labels are correctly updated! This will give you step count, but if you look at the HealthKit documentation, you can use other data from the HealthKit store. 
+`
 
-Further Discussion/Conclusions:
+9. Make sure the outlets are connected to the UI, so the labels are correctly updated! This will give you step count, but if you look at the HealthKit documentation, you can use other data from the HealthKit store. 
+
+### Further Discussion/Conclusions:
 If you followed along, you should have successfully implemented the HealthKit in your application! You can now track the user’s step count and update that count within your app. You can also look into the HealthKit documentation to see how you can update the HeathKit data from your app. 
 
 If you want to access real-time data, including pedometer functionality, look into Apple’s [Core Motion Framework](https://developer.apple.com/documentation/coremotion). 
