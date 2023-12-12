@@ -1,11 +1,15 @@
 # HealthKit Tutorial
 ## Step Tracker App
 
+<img width="500" alt="Screenshot 2023-12-03 at 1 29 02 PM" src="https://github.com/carlscar1/StepTrackerApp/assets/79236208/d641cfe8-74ea-43bd-bbf2-b5d2bced2c80">
 
 ### Overview:
 HealthKit allows applications to connect to health and fitness data on iPhones and Apple Watches. In order to use this data, users must give permission to the app to communicate with the HealthKit store. In accessing this data, apps have the ability to read, share, or update the data stored in this central health storage system. 
 
 This basic app will integrate with the HealthKit to read and update the user’s step count. It also creates a leaderboard of users with the highest step count, but that is beyond this basic HealthKit tutorial.
+
+<img width="447" alt="Screenshot 2023-12-11 at 9 40 07 PM" src="https://github.com/carlscar1/StepTrackerApp/assets/79236208/02d427be-97e3-4e58-82ae-d7e069ced0f5">
+
 
 
 ### Getting Started:
@@ -22,6 +26,8 @@ To begin using HealthKit in your XCode project, you must do the following to con
       * You can double click on the value column to enter your app’s purpose string. This lets the user know why you need access to this data.
    * Finally, enable the Background Delivery capabilities
       * You can also choose to access Clinical Health Records, but see reference #2 in the See Also Section for more information about this as you need additional configuration steps. 
+<img width="1400" alt="Screenshot 2023-12-10 at 9 08 32 AM" src="https://github.com/carlscar1/StepTrackerApp/assets/79236208/c2fd5272-2e3d-4356-9e69-5706e016a24b">
+
 
 2. Next, in the swift file that I wanted to access this HealthKit data (in my case MainViewController), I used this line to import the HealthKit at the top:
 
