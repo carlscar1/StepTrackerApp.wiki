@@ -92,7 +92,7 @@ To begin using HealthKit in your XCode project, you must do the following to con
             let predicate = HKQuery.predicateForSamples(withStart: startOfDay, end: endOfDay, options: .strictStartDate)
             
             let sampleQuery = HKSampleQuery.init(sampleType: type,
-                                                 predicate: predicate,
+                                                 predicate: getTodayPredicate(),
                                                  limit: HKObjectQueryNoLimit,
                                                  sortDescriptors: nil,
                                                  resultsHandler: { (query, results, error) in
@@ -117,6 +117,14 @@ To begin using HealthKit in your XCode project, you must do the following to con
             })
             self.healthStore .execute(sampleQuery)
         }
+    // Helper method to create a predicate for today
+    private func getTodayPredicate() -> NSPredicate {
+        let calendar = Calendar.current
+        let now = Date()
+        let startOfDay = calendar.startOfDay(for: now)
+        let endOfDay = calendar.date(bySettingHour: 23, minute: 59, second: 59, of: now)!
+        return HKQuery.predicateForSamples(withStart: startOfDay, end: endOfDay, options: .strictStartDate)
+    }
 >
 
 8. Finally, I implemented a “Update Steps” button in my UI with the outlet listed in #4. Let’s create an update when that button is clicked:
